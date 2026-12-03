@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edura — Onlayn ta'lim platformasi</title>
+<meta name="description" content="Edura — kurslar, darslar, ustozlar va o'quvchi natijalari bir joyda. Bilimingizni yangi bosqichga olib chiqing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ PRELOADER / OCHILISH ANIMATSIYASI ============ -->
+<div class="preloader" id="preloader">
+  <div class="pre-curtain pre-curtain--top"></div>
+  <div class="pre-curtain pre-curtain--bottom"></div>
+  <div class="pre-center">
+    <svg class="pre-logo" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="pre-ring" cx="60" cy="60" r="52"/>
+      <path class="pre-book" d="M30 82 V42 Q45 36 60 44 Q75 36 90 42 V82 Q75 76 60 84 Q45 76 30 82 Z M60 44 V84"/>
+    </svg>
+    <div class="pre-word"><span>E</span><span>d</span><span>u</span><span>r</span><span>a</span></div>
+    <div class="pre-line"><i id="preBar"></i></div>
+    <div class="pre-count"><span id="preNum">0</span>%</div>
+  </div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Fon: barcha bo'limlarni 1-sahifaga ulab turadi -->
+<div class="ambient" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <span class="grid-bg"></span>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="logo">
+      <span class="logo__mark">
+        <svg viewBox="0 0 40 40"><path d="M8 28V13q6-2.5 12 1 6-3.500 12-1v15q-6-2.500-12 1-6-3.500-12-1zM20 14v15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="logo__text">Edura</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#courses">Kurslar</a>
+      <a href="#lessons">Darslar</a>
+      <a href="#instructors">Ustozlar</a>
+      <a href="#progress">Natijalar</a>
+      <a href="#pricing">Narxlar</a>
+      <a href="#faq">Savollar</a>
+    </nav>
+    <div class="nav__cta">
+      <a href="#pricing" class="btn btn--ghost">Kirish</a>
+      <a href="#pricing" class="btn btn--primary">Bepul boshlash</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menyu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <span class="chip reveal"><i class="dot"></i> 2026 yil — yangi oqim ochildi</span>
+      <h1 class="hero__title">
+        <span class="line"><span>Kelajak kasbini</span></span>
+        <span class="line"><span><em>bugun</em> o'rganing,</span></span>
+        <span class="line"><span>ertaga ishlang.</span></span>
+      </h1>
+      <p class="hero__lead reveal" style="--d:.5s">
+        120+ amaliy kurs, 40+ tajribali ustoz va har bir qadamni ko'rsatib turuvchi shaxsiy progress paneli. Dars ko'rish emas — natija olish uchun yaratilgan platforma.
+      </p>
+      <form class="search reveal" style="--d:.7s" onsubmit="return false">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
+        <input type="text" id="heroSearch" placeholder="Qaysi kursni qidiryapsiz? Masalan: Python, Dizayn...">
+        <button class="btn btn--primary" id="heroSearchBtn">Qidirish</button>
+      </form>
+      <div class="hero__tags reveal" style="--d:.9s">
+        <span>Mashhur:</span>
+        <a href="#courses" data-q="Web">Web dasturlash</a>
+        <a href="#courses" data-q="Python">Python</a>
+        <a href="#courses" data-q="Dizayn">UI/UX</a>
+        <a href="#courses" data-q="Kiber">Kiberxavfsizlik</a>
+      </div>
+      <div class="hero__stats reveal" style="--d:1.1s">
+        <div><b data-count="48000" data-suffix="+">0</b><small>faol o'quvchi</small></div>
+        <div><b data-count="120" data-suffix="+">0</b><small>amaliy kurs</small></div>
+        <div><b data-count="94" data-suffix="%">0</b><small>ish topganlar</small></div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__photo" data-parallax="0.06">
+        <img src="2.jpg" alt="Birgalikda o'qiyotgan talabalar" loading="eager">
+        <span class="photo-shine"></span>
+      </div>
+      <div class="float-card fc1" data-parallax="-0.10">
+        <div class="ring ring--sm" style="--p:78"><svg viewBox="0 0 36 36"><circle class="r-bg" cx="18" cy="18" r="15.500"/><circle class="r-fg" cx="18" cy="18" r="15.500"/></svg><b>78%</b></div>
+        <div><strong>React asoslari</strong><small>7/9 dars tugatildi</small></div>
+      </div>
+      <div class="float-card fc2" data-parallax="0.12">
+        <span class="fc-ico">🏆</span>
+        <div><strong>Sertifikat tayyor!</strong><small>Python Pro kursi</small></div>
+      </div>
+      <div class="float-card fc3" data-parallax="-0.06">
+        <div class="avatars"><img src="1.jpg" alt=""><img src="5.jpg" alt=""><img src="3.jpg" alt=""></div>
+        <div><strong>+2 400</strong><small>bu hafta qo'shildi</small></div>
+      </div>
+    </div>
+  </div>
+  <a href="#marquee" class="scroll-hint"><span></span>pastga suring</a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee" id="marquee">
+  <div class="marquee__track">
+    <span>Web dasturlash</span><i>✦</i><span>Python</span><i>✦</i><span>UI/UX Dizayn</span><i>✦</i><span>Kiberxavfsizlik</span><i>✦</i><span>Data Science</span><i>✦</i><span>Marketing</span><i>✦</i><span>Ingliz tili</span><i>✦</i>
+    <span>Web dasturlash</span><i>✦</i><span>Python</span><i>✦</i><span>UI/UX Dizayn</span><i>✦</i><span>Kiberxavfsizlik</span><i>✦</i><span>Data Science</span><i>✦</i><span>Marketing</span><i>✦</i><span>Ingliz tili</span><i>✦</i>
+  </div>
+</section>
+
+<!-- ============ NIMA UCHUN EDURA ============ -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nega Edura?</span>
+      <h2>Foydalanuvchi sayt ichida <em>qolishi</em> uchun hamma narsa o'ylangan</h2>
+      <p>Kurs, dars, ustoz va natija — bitta oqimda. Hech qayerga chiqib ketishingiz shart emas.</p>
+    </div>
+    <div class="features">
+      <article class="feature reveal" style="--d:.0s">
+        <span class="feature__num">01</span>
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg></div>
+        <h3>Aniq yo'l xaritasi</h3>
+        <p>Har bir kurs bosqichma-bosqich tuzilgan: nimani, qachon va nima uchun o'rganishingiz oldindan ko'rinadi.</p>
+      </article>
+      <article class="feature reveal" style="--d:.15s">
+        <span class="feature__num">02</span>
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l6 3.500-6 3.500z"/></svg></div>
+        <h3>Amaliy video darslar</h3>
+        <p>4K sifatdagi qisqa darslar, har biridan keyin topshiriq va ustozdan shaxsiy fikr-mulohaza.</p>
+      </article>
+      <article class="feature reveal" style="--d:.3s">
+        <span class="feature__num">03</span>
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Jonli progress</h3>
+        <p>Streak, ball, vaqt va darajangiz real vaqtda yangilanadi — motivatsiya hech qachon so'nmaydi.</p>
+      </article>
+      <article class="feature reveal" style="--d:.45s">
+        <span class="feature__num">04</span>
+        <div class="feature__ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.600 5.600 6.100.7-4.500 4.200 1.200 6L12 16.500 6.600 19.500l1.200-6L3.300 9.300l6.100-.7z"/></svg></div>
+        <h3>Sertifikat va ish</h3>
+        <p>Kursni tugatganlar hamkor kompaniyalarga tavsiya etiladi va tasdiqlangan sertifikat oladi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KURSLAR ============ -->
+<section class="section" id="courses">
+  <div class="container">
+    <div class="sec-head sec-head--row reveal">
+      <div>
+        <span class="eyebrow">Kurslar</span>
+        <h2>O'zingizga mos <em>kursni</em> tanlang</h2>
+      </div>
+      <div class="tabs" id="courseTabs">
+        <button class="tab is-active" data-f="all">Hammasi</button>
+        <button class="tab" data-f="Dasturlash">Dasturlash</button>
+        <button class="tab" data-f="Dizayn">Dizayn</button>
+        <button class="tab" data-f="Xavfsizlik">Xavfsizlik</button>
+        <button class="tab" data-f="Biznes">Biznes</button>
+      </div>
+    </div>
+    <div class="courses" id="courseGrid"></div>
+    <p class="empty" id="courseEmpty" hidden>Hech narsa topilmadi. Boshqa so'z bilan urinib ko'ring.</p>
+  </div>
+</section>
+
+<!-- ============ DARSLAR ============ -->
+<section class="section" id="lessons">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Darslar</span>
+      <h2>Dars jarayoni <em>shunday</em> ko'rinadi</h2>
+      <p>Video, konspekt, topshiriq va savol-javob — barchasi bitta ekranda.</p>
+    </div>
+    <div class="player reveal">
+      <div class="player__main">
+        <div class="player__screen" id="playerScreen">
+          <img id="playerImg" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2400&q=90" alt="Dars videosi">
+          <div class="player__shade"></div>
+          <button class="play-btn" id="playBtn" aria-label="Ijro etish"><span class="play-btn__pulse"></span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="player__bar"><i id="playerFill"></i></div>
+          <div class="player__meta"><small id="playerTag">3-modul · 4-dars</small><h3 id="playerTitle">JavaScript: funksiyalar va scope</h3></div>
+        </div>
+        <div class="player__tabs">
+          <span class="is-on">Konspekt</span><span>Topshiriq</span><span>Savol-javob</span><span>Resurslar</span>
+        </div>
+        <p class="player__note" id="playerNote">Ushbu darsda funksiyalarning e'lon qilinishi, parametrlar, return qiymati va o'zgaruvchilar ko'lamini (scope) amaliy misollar bilan o'rganasiz.</p>
+      </div>
+      <aside class="playlist">
+        <div class="playlist__head"><strong>Kurs tarkibi</strong><small>12 dars · 4 s 20 daq</small></div>
+        <ul id="lessonList"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USTOZLAR ============ -->
+<section class="section" id="instructors">
+  <div class="container">
+    <div class="sec-head sec-head--row reveal">
+      <div>
+        <span class="eyebrow">Ustozlar</span>
+        <h2>Sohaning <em>haqiqiy</em> mutaxassislari</h2>
+      </div>
+      <p class="sec-head__side">Ustozlarimiz kompaniyalarda ishlaydi va bilimini amaliyotdan o'rgatadi.</p>
+    </div>
+    <div class="team" id="teamGrid"></div>
+  </div>
+</section>
+
+<!-- ============ NATIJALAR / PROGRESS ============ -->
+<section class="section" id="progress">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">O'quvchi natijalari</span>
+      <h2>Har bir qadamingiz <em>ko'rinib</em> turadi</h2>
+      <p>Shaxsiy panelda o'sishingizni kuzating va maqsadingizga tezroq yeting.</p>
+    </div>
+    <div class="dash reveal">
+      <div class="dash__top">
+        <div class="dash__user">
+          <img src="5.jpg" alt="O'quvchi">
+          <div><strong>Madina Karimova</strong><small>Frontend yo'nalishi · 5-daraja</small></div>
+        </div>
+        <div class="dash__badges"><span>🔥 21 kunlik streak</span><span>⭐ 2 480 ball</span></div>
+      </div>
+      <div class="dash__grid">
+        <div class="dash__card dash__card--rings">
+          <h4>Kurslar bo'yicha</h4>
+          <div class="rings">
+            <div class="ring" style="--p:82"><svg viewBox="0 0 36 36"><circle class="r-bg" cx="18" cy="18" r="15.500"/><circle class="r-fg" cx="18" cy="18" r="15.500"/></svg><b>82%</b><small>HTML & CSS</small></div>
+            <div class="ring" style="--p:64"><svg viewBox="0 0 36 36"><circle class="r-bg" cx="18" cy="18" r="15.500"/><circle class="r-fg" cx="18" cy="18" r="15.500"/></svg><b>64%</b><small>JavaScript</small></div>
+            <div class="ring" style="--p:35"><svg viewBox="0 0 36 36"><circle class="r-bg" cx="18" cy="18" r="15.500"/><circle class="r-fg" cx="18" cy="18" r="15.500"/></svg><b>35%</b><small>React</small></div>
+          </div>
+        </div>
+        <div class="dash__card dash__card--chart">
+          <h4>Haftalik o'qish vaqti <small>soat</small></h4>
+          <div class="bars">
+            <div class="bar" style="--h:45%"><i></i><span>Du</span></div>
+            <div class="bar" style="--h:70%"><i></i><span>Se</span></div>
+            <div class="bar" style="--h:55%"><i></i><span>Ch</span></div>
+            <div class="bar" style="--h:90%"><i></i><span>Pa</span></div>
+            <div class="bar" style="--h:65%"><i></i><span>Ju</span></div>
+            <div class="bar" style="--h:100%"><i></i><span>Sh</span></div>
+            <div class="bar" style="--h:40%"><i></i><span>Ya</span></div>
+          </div>
+        </div>
+        <div class="dash__card dash__card--stats">
+          <div class="mini"><b data-count="38" data-suffix="">0</b><small>tugatilgan dars</small></div>
+          <div class="mini"><b data-count="12" data-suffix="">0</b><small>topshiriq</small></div>
+          <div class="mini"><b data-count="3" data-suffix="">0</b><small>sertifikat</small></div>
+          <div class="mini"><b data-count="96" data-suffix="%">0</b><small>o'rtacha baho</small></div>
+        </div>
+        <div class="dash__card dash__card--next">
+          <h4>Keyingi dars</h4>
+          <div class="next">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="">
+            <div><strong>React: useState hook</strong><small>18 daqiqa · Amaliy</small></div>
+            <a href="#lessons" class="btn btn--primary btn--sm">Davom etish</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIKRLAR ============ -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Fikrlar</span>
+      <h2>O'quvchilarimiz <em>nima</em> deydi</h2>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal" style="--d:0s">
+        <div class="stars">★★★★★</div>
+        <blockquote>Avval hech narsa bilmasdim. 5 oydan keyin birinchi frilans loyihamni oldim. Progress paneli meni to'xtatmadi.</blockquote>
+        <figcaption><img src="3.jpg" alt=""><div><b>Jasur T.</b><small>Frontend dasturchi</small></div></figcaption>
+      </figure>
+      <figure class="review reveal" style="--d:.15s">
+        <div class="stars">★★★★★</div>
+        <blockquote>Ustozlar har bir topshiriqqa shaxsiy fikr yozadi. Bu boshqa platformalarda yo'q. Darslar ham juda sifatli.</blockquote>
+        <figcaption><img src="6.jpg" alt=""><div><b>Nilufar R.</b><small>UI/UX dizayner</small></div></figcaption>
+      </figure>
+      <figure class="review reveal" style="--d:.3s">
+        <div class="stars">★★★★★</div>
+        <blockquote>Kunlik streak meni har kuni o'qishga majbur qildi. Endi esa bu odatga aylandi. Rahmat, Edura!</blockquote>
+        <figcaption><img src="2.jpg" alt=""><div><b>Dilorom S.</b><small>Data analitik</small></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NARXLAR ============ -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Tariflar</span>
+      <h2>Byudjetingizga mos <em>reja</em></h2>
+      <div class="switch" id="billSwitch"><span class="is-on" data-m="month">Oylik</span><span data-m="year">Yillik <i>-30%</i></span></div>
+    </div>
+    <div class="plans">
+      <article class="plan reveal" style="--d:0s">
+        <h3>Boshlang'ich</h3>
+        <p>Tanishib chiqish uchun</p>
+        <div class="price"><b>0</b><small>so'm / oy</small></div>
+        <ul><li>5 ta bepul kurs</li><li>Asosiy progress paneli</li><li>Hamjamiyat chati</li></ul>
+        <a href="#top" class="btn btn--ghost btn--block">Bepul boshlash</a>
+      </article>
+      <article class="plan plan--hot reveal" style="--d:.15s">
+        <span class="plan__badge">Eng mashhur</span>
+        <h3>Pro</h3>
+        <p>Jiddiy o'rganuvchilar uchun</p>
+        <div class="price"><b data-month="149" data-year="104">149</b><small>ming so'm / oy</small></div>
+        <ul><li>Barcha 120+ kurs</li><li>Ustozdan shaxsiy fikr</li><li>Tasdiqlangan sertifikat</li><li>Yuklab olish va offline</li></ul>
+        <a href="#top" class="btn btn--primary btn--block">Pro tanlash</a>
+      </article>
+      <article class="plan reveal" style="--d:.3s">
+        <h3>Jamoa</h3>
+        <p>Kompaniya va markazlar uchun</p>
+        <div class="price"><b data-month="399" data-year="279">399</b><small>ming so'm / oy</small></div>
+        <ul><li>10 tagacha foydalanuvchi</li><li>Jamoa analitikasi</li><li>Maxsus kurs yaratish</li></ul>
+        <a href="#top" class="btn btn--ghost btn--block">Bog'lanish</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container container--narrow">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Savollar</span>
+      <h2>Ko'p so'raladigan <em>savollar</em></h2>
+    </div>
+    <div class="faq">
+      <div class="faq__item reveal"><button class="faq__q">Dasturlashni noldan boshlasam bo'ladimi?<i></i></button><div class="faq__a"><p>Ha. Boshlang'ich kurslarimiz hech qanday tajriba talab qilmaydi va har bir mavzu amaliy misollar bilan tushuntiriladi.</p></div></div>
+      <div class="faq__item reveal"><button class="faq__q">Darslar qaysi tilda o'tiladi?<i></i></button><div class="faq__a"><p>Asosiy darslar o'zbek tilida, ayrim ilg'or kurslar esa ingliz tilida subtitrlar bilan taqdim etiladi.</p></div></div>
+      <div class="faq__item reveal"><button class="faq__q">Sertifikat rasmiy hisoblanadimi?<i></i></button><div class="faq__a"><p>Sertifikatlar noyob kod bilan tasdiqlanadi va hamkor kompaniyalar tomonidan tekshirilishi mumkin.</p></div></div>
+      <div class="faq__item reveal"><button class="faq__q">Pulni qaytarib olish mumkinmi?<i></i></button><div class="faq__a"><p>Pro tarifini birinchi 14 kun ichida sinab ko'ring. Yoqmasa, to'lovni to'liq qaytaramiz.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section section--cta">
+  <div class="container">
+    <div class="cta reveal">
+      <img class="cta__bg" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=2400&q=85" alt="">
+      <div class="cta__shade"></div>
+      <div class="cta__body">
+        <h2>Birinchi darsni <em>hoziroq</em> boshlang</h2>
+        <p>Ro'yxatdan o'tish 30 soniya oladi. Karta talab qilinmaydi.</p>
+        <form class="cta__form" onsubmit="return false">
+          <input type="email" placeholder="Email manzilingiz" aria-label="Email">
+          <button class="btn btn--light">Bepul ro'yxatdan o'tish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#top" class="logo"><span class="logo__mark"><svg viewBox="0 0 40 40"><path d="M8 28V13q6-2.5 12 1 6-3.500 12-1v15q-6-2.500-12 1-6-3.500-12-1zM20 14v15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="logo__text">Edura</span></a>
+        <p>Bilimni natijaga aylantiruvchi zamonaviy onlayn ta'lim platformasi.</p>
+        <div class="socials">
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.500v5l4.500-2.500z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__col"><h5>Platforma</h5><a href="#courses">Kurslar</a><a href="#lessons">Darslar</a><a href="#instructors">Ustozlar</a><a href="#pricing">Narxlar</a></div>
+      <div class="footer__col"><h5>Kompaniya</h5><a href="#why">Biz haqimizda</a><a href="#reviews">Fikrlar</a><a href="#faq">Yordam</a><a href="#top">Karyera</a></div>
+      <div class="footer__col"><h5>Aloqa</h5><a href="#">hello@edura.uz</a><a href="#">+998 90 000 00 00</a><a href="#">Toshkent, O'zbekiston</a></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 Edura. Barcha huquqlar himoyalangan.</span><a href="#top" class="to-top">Tepaga ↑</a></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
